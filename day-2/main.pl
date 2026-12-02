@@ -13,6 +13,7 @@ open_program(Program) :-
   close(Stream),
   atom_chars(Line, Program).
 
+% A Solution
 next_color(r, o).
 next_color(o, y).
 next_color(y, g).
@@ -20,7 +21,6 @@ next_color(g, b).
 next_color(b, v).
 next_color(v, r).
 
-% A Solution
 steps_until(From, To, 1) :-
   next_color(From, To),
   !.
@@ -36,6 +36,12 @@ travel_distance(Curr, [Target|Targets], Result) :-
   Result is ResultA + ResultB.
 
 % B Solution
+short_steps_until(Color, Result) :-
+  nth0(Result, [r, v, b, g, y, o], Color).
+
+rearrangeable_travel_distance([], 0) :- !.
 rearrangeable_travel_distance(Targets, Result) :-
   length(Targets, Len),
-  Result is 6 * Len - 5.
+  maplist(short_steps_until, Targets, ShortSteps),
+  max_list(ShortSteps, ShortStepsToDestination),
+  Result is 6 * Len - ShortStepsToDestination.
