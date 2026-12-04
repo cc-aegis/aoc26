@@ -18,8 +18,7 @@ fun main() {
 }
 
 fun necessaryProgramSize(desiredOutput: String): Int {
-    return (1 .. desiredOutput.length)
-        .asSequence()
+    return (1..desiredOutput.length)
         .first { instructionCount ->
             (0 until instructionCount)
                 .all { offset ->
@@ -32,7 +31,7 @@ fun necessaryProgramSize(desiredOutput: String): Int {
         }
 }
 
-fun<T> Sequence<T>.allEqual(): Boolean {
+fun <T> Sequence<T>.allEqual(): Boolean {
     val first = this.firstOrNull() ?: return true
     return this.all { it == first }
 }
