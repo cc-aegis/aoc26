@@ -37,3 +37,32 @@
 (displayln (centered-light wires))
 
 ; TODO: use currying
+
+(define (spread-search-radius visited)
+  (remove-duplicates (append* (filter (lambda [wire] (or (member (first wire) visited) (member (second wire) visited))) wires))))
+
+(define (search visited target)
+  (cond
+    [(member target visited) 0]
+    [else (+ 1 (search (spread-search-radius visited) target))]))
+
+(define dis1 (search (list "1") "2026")) ; 39
+(define dis2 (search (list "2") "2026")) ; 8
+(define dis3 (search (list "3") "2026")) ; 43
+
+; does not work with 0 but idc
+(define (coords-with-distance origin distance)
+  (let ([x (first origin)] [y (second origin)])
+    (append*
+      (list
+        (map (lambda [step] (list (- (+ x step) distance) (- y step))) (range distance))
+        (map (lambda [step] (list (+ (- x step) distance) (+ y step))) (range distance))
+        (map (lambda [step] (list (- x step) (- (+ y distance) step))) (range distance))
+        (map (lambda [step] (list (+ x step) (+ (- y distance) step))) (range distance))))))
+
+(writeln (set-intersect
+          (coords-with-distance (list 47 30) dis1)
+          (coords-with-distance (list 29 59) dis2)
+          (coords-with-distance (list 56 35) dis3)))
+
+; i just tried all solutions by hand to get this over with (it was 31,53)
